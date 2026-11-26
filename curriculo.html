@@ -40,31 +40,40 @@
     </script>
 
     <style>
-        body {
-            -webkit-font-smoothing: antialiased;
-            background-color: #f8f9fa;
-        }
-
+        body { -webkit-font-smoothing: antialiased; background-color: #f8f9fa; }
+        @page { size: A4 portrait; margin: 12mm; }
         @media print {
-            .no-print {
-                display: none !important;
+            html, body {
+                width: 100%; min-width: 0; margin: 0 !important; padding: 0 !important;
+                background: #fff !important; color: #111827; font-size: 9pt !important;
+                print-color-adjust: exact; -webkit-print-color-adjust: exact;
             }
-
-            body {
-                background-color: white;
-                padding: 0;
+            .no-print { display: none !important; }
+            main, .print-border {
+                width: 100% !important; max-width: none !important; margin: 0 !important;
+                padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+                box-shadow: none !important;
             }
-
-            .print-border {
-                border: none;
-                padding: 0;
-                box-shadow: none;
-                border-radius: 0;
+            header { padding-bottom: 5mm !important; margin-bottom: 5mm !important; }
+            h1 { font-size: 22pt !important; line-height: 1.12 !important; }
+            h2, h3 { break-after: avoid; page-break-after: avoid; }
+            section, header, .experience-item, li {
+                break-inside: avoid; page-break-inside: avoid;
             }
-
-            @page {
-                margin: 1.2cm;
+            .grid {
+                display: grid !important;
+                grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) !important;
+                gap: 7mm !important;
             }
+            .md\\:col-span-2, .print\\:col-span-2 {
+                grid-column: span 1 / span 1 !important;
+            }
+            .space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 5mm !important; }
+            .space-y-7 > :not([hidden]) ~ :not([hidden]) { margin-top: 3.5mm !important; }
+            .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 3mm !important; }
+            .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5mm !important; }
+            p, li, span { orphans: 2; widows: 2; }
+            a { color: inherit !important; text-decoration: none !important; }
         }
     </style>
 </head>
@@ -83,6 +92,7 @@
         </a>
 
         <button
+            type="button"
             onclick="window.print()"
             class="bg-brand-dark text-white px-5 py-2.5 rounded-sm text-sm font-medium hover:bg-black transition-colors shadow-sm"
         >
@@ -108,7 +118,7 @@
                     </h1>
 
                     <p class="text-lg text-brand-accent font-medium">
-                        Dados & Analytics | Tecnologia | Soluções Digitais
+                        Dados & Analytics | Análise de Negócios | Soluções Digitais
                     </p>
                 </div>
 
@@ -219,26 +229,25 @@
             </h2>
 
             <p class="text-gray-700 leading-relaxed text-sm">
-                Profissional de tecnologia com atuação em Dados & Analytics,
-                atualmente na Deloitte, e formação em Análise e Desenvolvimento
-                de Sistemas pelo IFPE. Possui experiência em análise e tratamento
-                de dados, desenvolvimento de soluções, automação de processos e
-                integração entre diferentes tecnologias. Complementa a experiência
-                em dados com conhecimentos em desenvolvimento de software,
-                computação em nuvem e modelagem de sistemas, buscando transformar
-                problemas de negócio em soluções digitais estruturadas e orientadas
-                por dados.
+                Profissional de tecnologia com atuação em Dados & Analytics na Deloitte e estudante de Análise e Desenvolvimento de Sistemas no IFPE. Reúne experiências em análise e tratamento de dados,
+                desenvolvimento de soluções, automação e pesquisa científica.
+                Sua trajetória também inclui formação em Ciências Biológicas e
+                experiência em projetos acadêmicos e de extensão, contribuindo
+                para uma visão multidisciplinar na investigação de problemas.
+                Tem interesse em conectar dados, processos e tecnologia para
+                transformar necessidades de negócio em soluções estruturadas,
+                úteis e orientadas por evidências.
             </p>
 
         </section>
 
 
         <!-- Conteúdo principal -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 print:grid-cols-3 print:gap-8">
 
 
             <!-- Coluna principal -->
-            <div class="md:col-span-2 space-y-10">
+            <div class="md:col-span-2 print:col-span-2 space-y-10">
 
 
                 <!-- Experiência -->
@@ -306,41 +315,19 @@
                         </div>
 
 
-                        <!-- CESAR -->
-                        <div>
 
+                        <!-- CESAR School -->
+                        <div class="experience-item">
                             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-1 gap-1">
-
-                                <h3 class="font-bold text-gray-900">
-                                    CESAR School
-                                </h3>
-
-                                <span class="text-xs font-medium text-gray-500">
-                                    2025 - 2026
-                                </span>
-
+                                <h3 class="font-bold text-gray-900">CESAR School</h3>
+                                <span class="text-xs font-medium text-gray-500">2025 - 2026 | 1 ano e 4 meses</span>
                             </div>
-
-                            <p class="text-sm text-brand-accent font-medium mb-2">
-                                Tech Tutor
-                            </p>
-
+                            <p class="text-sm text-brand-accent font-medium mb-2">Tech Tutor</p>
                             <ul class="list-disc list-inside text-sm text-gray-700 space-y-1.5">
-
-                                <li>
-                                    Apoio a estudantes em atividades relacionadas
-                                    à programação, lógica computacional e desenvolvimento.
-                                </li>
-
-                                <li>
-                                    Orientação na resolução de problemas e no
-                                    desenvolvimento de atividades práticas.
-                                </li>
-
+                                <li>Apoio a estudantes em atividades relacionadas à programação, lógica computacional e desenvolvimento.</li>
+                                <li>Orientação na resolução de problemas e no desenvolvimento de atividades práticas.</li>
                             </ul>
-
                         </div>
-
 
                         <!-- Projeto IFPE -->
                         <div>
@@ -451,7 +438,7 @@
 
                             <div>
                                 <h3 class="font-bold text-gray-900 text-sm">
-                                    Tecnólogo em Análise e Desenvolvimento de Sistemas
+                                    Análise e Desenvolvimento de Sistemas — Tecnólogo (em andamento)
                                 </h3>
 
                                 <p class="text-sm text-gray-600">
@@ -538,9 +525,9 @@
 
                             <p class="leading-relaxed mt-1">
                                 Experiência acadêmica com análise e processamento de
-                                dados científicos e participação em produção acadêmica
-                                relacionada à aplicação de aprendizado de máquina em
-                                dados educacionais.
+                                dados científicos e coautoria de trabalho sobre evasão
+                                no ensino superior, explorando a aplicação de técnicas
+                                de aprendizado de máquina a dados educacionais.
                             </p>
                         </div>
 
@@ -666,8 +653,10 @@
 
                         <li>
                             <strong>Google Cloud:</strong>
-                            Essential Cloud Infrastructure,
-                            Core Services e preparação para Associate Cloud Engineer
+                            Google Cloud Computing Foundations Certificate;
+                            Skill Badge — Set Up an App Dev Environment on Google Cloud;
+                            Essential Cloud Infrastructure, Core Services e preparação
+                            para Associate Cloud Engineer
                         </li>
 
                         <li>
@@ -686,9 +675,90 @@
                             <strong>Huawei:</strong>
                             HCIA-AI e Overview of AI
                         </li>
+                        <li>
+                            <strong>Em andamento:</strong>
+                            Estudos em Salesforce
+                        </li>
+
+                        <li>
+                            <strong>Idiomas:</strong>
+                            Voxy — High Intermediate
+                        </li>
 
                     </ul>
 
+                </section>
+
+
+                <!-- Power Skills -->
+                <section>
+                    <h2
+                        class="text-xl font-semibold mb-4 uppercase tracking-wider text-brand-dark text-sm border-b border-gray-100 pb-2"
+                    >
+                        Power Skills
+                    </h2>
+
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <strong class="block text-gray-900 text-xs mb-1">
+                                Pensamento analítico
+                            </strong>
+                            <p class="text-gray-600">
+                                Análise de informações, interpretação de cenários
+                                e identificação de oportunidades.
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong class="block text-gray-900 text-xs mb-1">
+                                Resolução de problemas
+                            </strong>
+                            <p class="text-gray-600">
+                                Investigação de necessidades e estruturação de
+                                soluções orientadas a resultados.
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong class="block text-gray-900 text-xs mb-1">
+                                Planejamento e organização
+                            </strong>
+                            <p class="text-gray-600">
+                                Organização de atividades, definição de prioridades
+                                e acompanhamento de entregas.
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong class="block text-gray-900 text-xs mb-1">
+                                Comunicação e colaboração
+                            </strong>
+                            <p class="text-gray-600">
+                                Troca de conhecimento e atuação com equipes
+                                multidisciplinares e diferentes públicos.
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong class="block text-gray-900 text-xs mb-1">
+                                Proatividade e iniciativa
+                            </strong>
+                            <p class="text-gray-600">
+                                Identificação de necessidades e busca autônoma
+                                por caminhos para avançar nas atividades.
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong class="block text-gray-900 text-xs mb-1">
+                                Adaptabilidade e aprendizagem contínua
+                            </strong>
+                            <p class="text-gray-600">
+                                Aprendizagem de novas tecnologias e adaptação
+                                a diferentes contextos e desafios.
+                            </p>
+                        </div>
+                    </div>
                 </section>
 
 

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salve Health | Cuidado Local</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400&family=Inter:wght@400;500&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        display: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        salve: {
+                            mint:  '#A8D5BA',
+                            green: '#4A7C59',
+                            sky:   '#B8D8E8',
+                            lilac: '#D5C6E0',
+                            cream: '#FAF7F2',
+                            slate: '#6B7B8C',
+                            ink:   '#2E3A40',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 4px 16px rgba(74,124,89,0.08)',
+                        card: '0 12px 32px rgba(74,124,89,0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FAF7F2; color: #2E3A40; }
+        ::selection { background-color: #A8D5BA; color: #2E3A40; }
+
+        /* Fundo com brilho suave radial */
+        .bg-soft-glow {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(168,213,186,0.30) 0%, transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(184,216,232,0.28) 0%, transparent 42%),
+                radial-gradient(circle at 50% 55%, rgba(213,198,224,0.16) 0%, transparent 55%);
+        }
+
+        /* Barra espectro + shimmer */
+        .spectrum-bar {
+            background: linear-gradient(90deg,
+                #7FB77E 0%,
+                #E4C76B 25%,
+                #E29A5C 50%,
+                #D96C6C 75%,
+                #8E3B5C 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .spectrum-bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: shimmer 4.5s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0%   { background-position: -200% 0; }
+            100% { background-position:  200% 0; }
+        }
+
+        /* Pulso do badge de status */
+        @keyframes pulse-ring {
+            0%   { transform: scale(1);   opacity: 0.6; }
+            100% { transform: scale(2.6); opacity: 0; }
+        }
+        .pulse-ring { animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+
+        /* ECG sendo "desenhado" */
+        @keyframes ecg-draw {
+            0%   { opacity: 0;    stroke-dashoffset: 1500; }
+            20%  { opacity: 0.07; }
+            100% { opacity: 0.07; stroke-dashoffset: 0; }
+        }
+        .ecg-line {
+            stroke-dasharray: 1500;
+            animation: ecg-draw 5s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        /* Flutuação dos orbes */
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50%      { transform: translate(12px, -18px); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body relative overflow-x-hidden bg-soft-glow">
+
+    <!-- Orbes decorativos -->
+    <div class="fixed top-32 left-10 w-36 h-36 rounded-full bg-salve-mint/25 blur-3xl pointer-events-none" style="animation: float 11s ease-in-out infinite;"></div>
+    <div class="fixed bottom-40 right-16 w-44 h-44 rounded-full bg-salve-sky/25 blur-3xl pointer-events-none" style="animation: float 13s ease-in-out infinite 1s;"></div>
+    <div class="fixed top-1/2 right-1/4 w-24 h-24 rounded-full bg-salve-lilac/25 blur-3xl pointer-events-none" style="animation: float 15s ease-in-out infinite 2s;"></div>
+
+    <nav class="p-6 relative z-10">
+        <a href="index.html" class="text-sm text-salve-slate hover:text-salve-green transition-colors uppercase tracking-widest">
+            &larr; Voltar_ao_Início
+        </a>
+    </nav>
+
+    <main class="flex-grow flex flex-col justify-center items-center px-6 text-center py-10 relative z-10">
+
+        <!-- ECG decorativo ao fundo -->
+        <svg class="absolute top-1/2 left-0 w-full h-32 -translate-y-1/2 pointer-events-none" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="ecg-line"
+                  d="M0,50 L200,50 L220,50 L240,20 L260,80 L280,10 L300,90 L320,50 L340,50 L360,50 L380,50 L400,45 L420,55 L440,50 L600,50 L620,50 L640,20 L660,80 L680,10 L700,90 L720,50 L740,50 L760,50 L780,45 L800,55 L820,50 L1000,50 L1020,50 L1040,20 L1060,80 L1080,10 L1100,90 L1120,50 L1140,50 L1200,50"
+                  stroke="#4A7C59" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Badge com pulso -->
+        <div class="border border-salve-green text-salve-green bg-white/80 backdrop-blur px-4 py-1.5 rounded-full text-xs mb-10 tracking-wide inline-flex items-center gap-2 shadow-soft">
+            <span class="relative flex h-2 w-2">
+                <span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-salve-green"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-salve-green"></span>
+            </span>
+            STATUS: ACOLHIMENTO_ATIVO <span class="text-salve-slate">||</span> DADOS: NO_DISPOSITIVO
+        </div>
+
+        <p class="text-[11px] uppercase tracking-[0.3em] text-salve-slate mb-6">
+            Bem-estar · Privacidade · Acolhimento
+        </p>
+
+        <h1 class="font-sans font-semibold text-6xl md:text-8xl tracking-tight mb-8">
+            Salve <br>
+            <span class="font-display italic font-normal text-salve-green">Health.</span>
+        </h1>
+
+        <div class="max-w-xl mx-auto space-y-6 mt-8 text-left">
+            <p class="text-salve-slate font-display italic text-2xl text-center mb-8">
+                O cuidado que acolhe, com a privacidade que protege.
+            </p>
+            <p class="text-salve-ink/80 text-sm leading-relaxed border-l-2 border-salve-green pl-4">
+                Desenvolvido com processamento inteiramente local. Um assistente de saúde arquitetado para acompanhar sem julgar: sem linguagem estigmatizante, sem travas genéricas e com privacidade total — seus dados de saúde nunca saem do dispositivo.
+            </p>
+        </div>
+
+        <div class="mt-16 flex flex-wrap justify-center gap-4">
+            <a href="assets/downloads/salve-health.apk" download
+               class="group inline-flex items-center px-8 py-4 font-semibold rounded-lg text-white bg-salve-green uppercase tracking-wide shadow-card hover:bg-salve-ink hover:-translate-y-0.5 transition-all">
+                &gt;_ BAIXAR_APK
+                <span class="ml-3 transition-transform group-hover:translate-x-1">&rarr;</span>
+            </a>
+            <a href="https://github.com/ianlucasalmeida/salve_health" target="_blank"
+               class="inline-flex items-center px-8 py-4 font-semibold rounded-lg text-salve-green border border-salve-green uppercase tracking-widest hover:bg-salve-green hover:text-white transition-colors">
+                &gt;_ VER_CODIGO_FONTE
+            </a>
+        </div>
+
+        <!-- ===================== ESPECTRO DE ACOMPANHAMENTO ===================== -->
+        <section class="mt-24 w-full max-w-5xl">
+
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-14 text-left">
+                <div>
+                    <p class="text-[11px] uppercase tracking-widest text-salve-slate mb-2">
+                        // espectro_de_acompanhamento
+                    </p>
+                    <h2 class="font-sans font-semibold text-2xl md:text-3xl max-w-md leading-tight">
+                        Cada fase merece um cuidado
+                        <span class="font-display italic text-salve-green">diferente.</span>
+                    </h2>
+                </div>
+                <p class="text-xs text-salve-slate max-w-[220px] hidden md:block text-right leading-relaxed">
+                    Passe o cursor pelos níveis — o marcador, a conexão e a cor acendem juntos.
+                </p>
+            </div>
+
+            <!-- Desktop: espectro contínuo -->
+            <div class="hidden md:block relative">
+
+                <!-- Barra gradiente com shimmer -->
+                <div class="absolute left-[10%] right-[10%] top-6 h-2 spectrum-bar rounded-full shadow-soft"></div>
+
+                <!-- Grid de 5 níveis (sem gap para alinhar o centro de cada coluna ao 10/30/50/70/90%) -->
+                <div class="relative grid grid-cols-5">
+
+                    <!-- NÍVEL 01 -->
+                    <div class="group flex flex-col items-center text-center px-2">
+                        <div class="relative z-10 w-12 h-12 rounded-full bg-[#E8F4E8] border-2 border-[#7FB77E] flex items-center justify-center text-[#7FB77E] font-bold text-lg shadow-soft transition-all duration-300 group-hover:scale-110 group-hover:shadow-card">
+                            &#10003;
+                            <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#7FB77E] ring-2 ring-white animate-pulse"></span>
+                        </div>
+                        <div class="w-px h-4 bg-[#7FB77E]/40 group-hover:bg-[#7FB77E] transition-colors"></div>
+                        <div class="w-full rounded-xl p-3 bg-white border border-[#7FB77E]/15 shadow-soft transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-card group-hover:border-[#7FB77E]/50">
+                            <p class="text-[10px] uppercase tracking-widest text-[#7FB77E] font-semibold mb-1">01 · Inicial</p>
+                            <p class="text-xs font-semibold text-salve-ink mb-1.5">Dentro da meta</p>
+                            <p class="text-[11px] text-salve-slate leading-relaxed">Continue registrando. Pequenas constâncias constroem grandes resultados.</p>
+                        </div>
+                    </div>
+
+                    <!-- NÍVEL 02 -->
+                    <div class="group flex flex-col items-center text-center px-2">
+                        <div class="relative z-10 w-12 h-12 rounded-full bg-[#FBF4DE] border-2 border-[#E4C76B] flex items-center justify-center text-[#E4C76B] font-bold text-lg shadow-soft transition-all duration-300 group-hover:scale-110 group-hover:shadow-card">
+                            &#9888;
+                        </div>
+                        <div class="w-px h-4 bg-[#E4C76B]/40 group-hover:bg-[#E4C76B] transition-colors"></div>
+                        <div class="w-full rounded-xl p-3 bg-white border border-[#E4C76B]/15 shadow-soft transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-card group-hover:border-[#E4C76B]/50">
+                            <p class="text-[10px] uppercase tracking-widest text-[#E4C76B] font-semibold mb-1">02 · Atenção</p>
+                            <p class="text-xs font-semibold text-salve-ink mb-1.5">Leve alteração</p>
+                            <p class="text-[11px] text-salve-slate leading-relaxed">Uma variação não define você. Registre por alguns dias e conversamos.</p>
+                        </div>
+                    </div>
+
+                    <!-- NÍVEL 03 -->
+                    <div class="group flex flex-col items-center text-center px-2">
+                        <div class="relative z-10 w-12 h-12 rounded-full bg-[#FBEADB] border-2 border-[#E29A5C] flex items-center justify-center text-[#E29A5C] font-bold text-lg shadow-soft transition-all duration-300 group-hover:scale-110 group-hover:shadow-card">
+                            &#8599;
+                        </div>
+                        <div class="w-px h-4 bg-[#E29A5C]/40 group-hover:bg-[#E29A5C] transition-colors"></div>
+                        <div class="w-full rounded-xl p-3 bg-white border border-[#E29A5C]/15 shadow-soft transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-card group-hover:border-[#E29A5C]/50">
+                            <p class="text-[10px] uppercase tracking-widest text-[#E29A5C] font-semibold mb-1">03 · Ajuste</p>
+                            <p class="text-xs font-semibold text-salve-ink mb-1.5">Precisa de ação</p>
+                            <p class="text-[11px] text-salve-slate leading-relaxed">Pequenas mudanças hoje evitam grandes esforços amanhã. Vamos planejar?</p>
+                        </div>
+                    </div>
+
+                    <!-- NÍVEL 04 -->
+                    <div class="group flex flex-col items-center text-center px-2">
+                        <div class="relative z-10 w-12 h-12 rounded-full bg-[#FAE3E3] border-2 border-[#D96C6C] flex items-center justify-center text-[#D96C6C] font-bold text-lg shadow-soft transition-all duration-300 group-hover:scale-110 group-hover:shadow-card">
+                            !
+                        </div>
+                        <div class="w-px h-4 bg-[#D96C6C]/40 group-hover:bg-[#D96C6C] transition-colors"></div>
+                        <div class="w-full rounded-xl p-3 bg-white border border-[#D96C6C]/15 shadow-soft transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-card group-hover:border-[#D96C6C]/50">
+                            <p class="text-[10px] uppercase tracking-widest text-[#D96C6C] font-semibold mb-1">04 · Cuidado</p>
+                            <p class="text-xs font-semibold text-salve-ink mb-1.5">Ação urgente</p>
+                            <p class="text-[11px] text-salve-slate leading-relaxed">Sua saúde pede atenção próxima. Converse com um profissional — sem culpa.</p>
+                        </div>
+                    </div>
+
+                    <!-- NÍVEL 05 -->
+                    <div class="group flex flex-col items-center text-center px-2">
+                        <div class="relative z-10 w-12 h-12 rounded-full bg-[#F2DDE5] border-2 border-[#8E3B5C] flex items-center justify-center text-[#8E3B5C] font-bold text-lg shadow-soft transition-all duration-300 group-hover:scale-110 group-hover:shadow-card">
+                            &#10010;
+                        </div>
+                        <div class="w-px h-4 bg-[#8E3B5C]/40 group-hover:bg-[#8E3B5C] transition-colors"></div>
+                        <div class="w-full rounded-xl p-3 bg-white border border-[#8E3B5C]/15 shadow-soft transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-card group-hover:border-[#8E3B5C]/50">
+                            <p class="text-[10px] uppercase tracking-widest text-[#8E3B5C] font-semibold mb-1">05 · Emergência</p>
+                            <p class="text-xs font-semibold text-salve-ink mb-1.5">Buscar ajuda agora</p>
+                            <p class="text-[11px] text-salve-slate leading-relaxed">Você não está sozinho. Procure atendimento médico — o app complementa, não substitui.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Mobile: lista vertical -->
+            <div class="md:hidden space-y-2">
+
+                <div class="flex items-start gap-3 rounded-xl p-3 bg-white border-l-4 border-[#7FB77E] shadow-soft">
+                    <div class="w-9 h-9 rounded-full bg-[#E8F4E8] text-[#7FB77E] flex items-center justify-center text-sm font-bold shrink-0">&#10003;</div>
+                    <div class="flex-1 min-w-0 text-left">
+                        <p class="text-[10px] uppercase tracking-widest text-[#7FB77E] font-semibold mb-1">01 · Inicial</p>
+                        <p class="text-xs font-semibold text-salve-ink mb-1">Dentro da meta</p>
+                        <p class="text-[11px] text-salve-slate leading-relaxed">Continue registrando. Pequenas constâncias constroem grandes resultados.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 rounded-xl p-3 bg-white border-l-4 border-[#E4C76B] shadow-soft">
+                    <div class="w-9 h-9 rounded-full bg-[#FBF4DE] text-[#E4C76B] flex items-center justify-center text-sm font-bold shrink-0">&#9888;</div>
+                    <div class="flex-1 min-w-0 text-left">
+                        <p class="text-[10px] uppercase tracking-widest text-[#E4C76B] font-semibold mb-1">02 · Atenção</p>
+                        <p class="text-xs font-semibold text-salve-ink mb-1">Leve alteração</p>
+                        <p class="text-[11px] text-salve-slate leading-relaxed">Uma variação não define você. Registre por alguns dias e conversamos.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 rounded-xl p-3 bg-white border-l-4 border-[#E29A5C] shadow-soft">
+                    <div class="w-9 h-9 rounded-full bg-[#FBEADB] text-[#E29A5C] flex items-center justify-center text-sm font-bold shrink-0">&#8599;</div>
+                    <div class="flex-1 min-w-0 text-left">
+                        <p class="text-[10px] uppercase tracking-widest text-[#E29A5C] font-semibold mb-1">03 · Ajuste</p>
+                        <p class="text-xs font-semibold text-salve-ink mb-1">Precisa de ação</p>
+                        <p class="text-[11px] text-salve-slate leading-relaxed">Pequenas mudanças hoje evitam grandes esforços amanhã. Vamos planejar?</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 rounded-xl p-3 bg-white border-l-4 border-[#D96C6C] shadow-soft">
+                    <div class="w-9 h-9 rounded-full bg-[#FAE3E3] text-[#D96C6C] flex items-center justify-center text-sm font-bold shrink-0">!</div>
+                    <div class="flex-1 min-w-0 text-left">
+                        <p class="text-[10px] uppercase tracking-widest text-[#D96C6C] font-semibold mb-1">04 · Cuidado</p>
+                        <p class="text-xs font-semibold text-salve-ink mb-1">Ação urgente</p>
+                        <p class="text-[11px] text-salve-slate leading-relaxed">Sua saúde pede atenção próxima. Converse com um profissional — sem culpa.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 rounded-xl p-3 bg-white border-l-4 border-[#8E3B5C] shadow-soft">
+                    <div class="w-9 h-9 rounded-full bg-[#F2DDE5] text-[#8E3B5C] flex items-center justify-center text-sm font-bold shrink-0">&#10010;</div>
+                    <div class="flex-1 min-w-0 text-left">
+                        <p class="text-[10px] uppercase tracking-widest text-[#8E3B5C] font-semibold mb-1">05 · Emergência</p>
+                        <p class="text-xs font-semibold text-salve-ink mb-1">Buscar ajuda agora</p>
+                        <p class="text-[11px] text-salve-slate leading-relaxed">Você não está sozinho. Procure atendimento médico — o app complementa, não substitui.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Legenda de acessibilidade -->
+            <div class="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[11px] text-salve-slate">
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#7FB77E]"></span> Sempre ícone + cor + texto
+                </span>
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#E29A5C]"></span> Acessível para daltonismo
+                </span>
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#8E3B5C]"></span> Linguagem sem julgamento
+                </span>
+            </div>
+
+        </section>
+        <!-- =================== /ESPECTRO DE ACOMPANHAMENTO ==================== -->
+
+    </main>
+
+    <footer class="p-6 text-center text-xs text-salve-slate mt-16 border-t border-salve-mint/60 relative z-10">
+        cuidado.local = true // Seus dados de saúde nunca saem do dispositivo.
+    </footer>
+</body>
+</html>
